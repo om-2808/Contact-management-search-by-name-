@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    char names[50][50];
+    int phone[50];
+    char searchName[50];
+    int flag=0,match = 1;
+
+    printf("Enter Number of contacts to save: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter name of contact %d: ", i + 1);
+        scanf("%s", names[i]);
+        printf("Enter phone number: ");
+        scanf("%d", &phone[i]); 
+    }
+    printf("\nEnter the name to search: ");
+    scanf("%s", searchName);
+    
+    for (i = 0; i < n; i++) {
+        for (int j = 0; ; j++) {
+            if (names[i][j] != searchName[j]) {
+                match = 0;
+                break;
+            }
+            if (names[i][j] == '\0') {
+                break;
+            }
+        }
+        if (match == 1){
+            printf("Name : %s\n", names[i]);
+            printf("Phone Number: %d\n", phone[i]);
+            flag = 1; 
+            break;
+        }
+    }
+    if (flag == 0)
+        printf("\nRecord not found.\n");
+
+    return 0;
+}
